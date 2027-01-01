@@ -433,7 +433,7 @@ export function PositionsPage({ environment, wallet, initialTab = 'holdings' }: 
                 {label}
                 {id === 'holdings' && positions.value && <span className="zk-tab-count">{positions.value.rows.length}</span>}
                 {id === 'launches' && created.state.value && <span className="zk-tab-count">{createdByOwner.length}</span>}
-                {id === 'earnings' && <span className="zk-tab-count">{planClaimAll(creatorItems).count + planClaimAll(operatorItems).count}</span>}
+                {id === 'earnings' && !((creatorLoading) && planClaimAll(creatorItems).count === 0) && <span className="zk-tab-count">{planClaimAll(creatorItems).count + planClaimAll(operatorItems).count}</span>}
               </button>
             ))}
           </div>

@@ -524,7 +524,7 @@ export function TradePanel({
             <div className="zk-row">
               <input id="trade-amount-input" data-testid="trade-amount" disabled={busy} inputMode="decimal" placeholder="0.0" value={amountText} onChange={(e) => edit(() => setAmountText(e.target.value))} />
               {!buying && (
-                <button data-testid="trade-max" disabled={busy || !balances?.token.exists || balances.token.amount === 0n} onClick={() => edit(() => setAmountText(formatTokenAmount(balances!.token.amount, BASE_TOKEN_DECIMALS)))}>
+                <button className="zk-max" data-testid="trade-max" disabled={busy || !balances?.token.exists || balances.token.amount === 0n} onClick={() => edit(() => setAmountText(formatTokenAmount(balances!.token.amount, BASE_TOKEN_DECIMALS)))}>
                   MAX
                 </button>
               )}
@@ -723,7 +723,7 @@ export function TradePanel({
             <KeyValues
               items={[
                 ['Curve progress after', <span data-testid="trade-curve-after">{formatBps(progressAfter > 10_000n ? 10_000n : progressAfter)} ({formatZecAtoms(s.curve.afterQuoteReserveAtoms)} of {formatZecAtoms(s.curve.thresholdAtoms)} wrapped ZEC){s.curve.completesCurve && ' — this trade completes the bonding curve'}</span>],
-                ['You pay (raw units)', <code>{s.input.maximumAtoms.toString()}</code>],
+                [s.direction === 'sell' ? 'You sell (raw units)' : 'You pay (raw units)', <code>{s.input.maximumAtoms.toString()}</code>],
                 ['Fee (raw units)', <code>{s.fee.totalAtoms.toString()}</code>],
                 ['Expected receive (raw units)', <code>{s.output.expectedAtoms.toString()}</code>],
                 ['Minimum received (raw units)', <code>{s.output.minimumAtoms.toString()}</code>],

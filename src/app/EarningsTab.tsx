@@ -268,7 +268,7 @@ function ClaimAllPanel({
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'flex-start', width: '100%' }}>
         <div>
           <p className="zk-small zk-muted" style={{ margin: 0 }}>{title}</p>
-          <strong data-testid={`${testId}-total`}>{zec(estimate.totalZecAtoms)}</strong>
+          <strong data-testid={`${testId}-total`}>{loading && estimate.count === 0 ? 'Loading…' : zec(estimate.totalZecAtoms)}</strong>
           {usdRate !== null && estimate.totalZecAtoms > 0n && (
             <span className="zk-small zk-muted" data-testid={`${testId}-usd`}>
               {usdRef(estimate.totalZecAtoms, usdRate)}
@@ -391,7 +391,7 @@ export function ClaimRowView({ item, flow, onRow, isOpen, onToggle, usdRate = nu
               <span className="zk-img zk-img-empty" style={{ width: 32, height: 32 }} aria-hidden="true" data-image="pending" />
             )}
             <span>
-              {displayText(meta.name)} <span className="zk-symbol">{symbol}</span>
+              <TokenLink mint={item.gate.baseMint}>{displayText(meta.name)}</TokenLink> <span className="zk-symbol">{symbol}</span>
             </span>
           </div>
         </td>

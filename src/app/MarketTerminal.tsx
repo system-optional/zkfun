@@ -50,7 +50,24 @@ export function formatPlotFdv(plotted: number): string {
   return plotted < 0 ? '' : formatCompactNumber(plotted);
 }
 
-const utc = (seconds: number, withSeconds: boolean) => `${new Date(seconds * 1000).toISOString().slice(0, withSeconds ? 19 : 16).replace('T', ' ')} UTC`;
+export function chartTime(seconds: number, withSeconds: boolean, timeZone?: string): string {
+  return new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', ...(withSeconds ? { second: '2-digit' as const } : {}), timeZoneName: 'short', timeZone }).format(seconds * 1000);
+}
+
+export function candleTime(seconds: number, intervalSeconds: number, timeZone?: string): string {
+  if (intervalSeconds >= 86_400) return `${new Date(seconds * 1000).toISOString().slice(0, 10)} UTC`;
+  return chartTime(seconds, intervalSeconds < 60, timeZone);
+}
+
+export function axisTime(seconds: number, type: number, intervalSeconds: number, timeZone?: string): string {
+  const daily = intervalSeconds >= 86_400;
+  const zone = daily ? 'UTC' : timeZone;
+  const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(undefined, { ...options, timeZone: zone }).format(seconds * 1000);
+  if (type === 0) return daily ? part({ year: 'numeric' }) : part({ month: 'short', day: 'numeric' });
+  if (type === 1) return daily ? part({ month: 'short' }) : part({ month: 'short', day: 'numeric' });
+  const time = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...(type === 4 ? { second: '2-digit' as const } : {}) });
+  return type === 2 || /^00:00(:00)?$/.test(time) ? part({ month: 'short', day: 'numeric' }) : time;
+}
 
 export function readableError(message: string): string {
   const text = message.replace(/;?\s*Decode this error by running[^;]*/g, '').replace(/\s+/g, ' ').trim();
@@ -142,8 +159,8 @@ export function MarketTerminal({
     const chart = createChart(el, {
       ...applied,
       layout: { background: { type: ColorType.Solid, color: colors.chart }, textColor: colors.muted, attributionLogo: true },
-      timeScale: { timeVisible: true, secondsVisible: false },
-      localization: { priceFormatter: formatPlotPrice, timeFormatter: (t: unknown) => utc(Number(t), false) },
+      timeScale: { timeVisible: true, secondsVisible: false, tickMarkFormatter: (t: unknown, type: number) => axisTime(Number(t), type, 60) },
+      localization: { priceFormatter: formatPlotPrice, timeFormatter: (t: unknown) => candleTime(Number(t), 60) },
       handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
       handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: { time: true, price: true }, axisDoubleClickReset: { time: true, price: true } },
     });
@@ -207,7 +224,7 @@ export function MarketTerminal({
   useEffect(() => {
     const c = chartRef.current;
     if (!c) return;
-    c.chart.applyOptions({ timeScale: { secondsVisible: seconds < 60 }, localization: { timeFormatter: (t: unknown) => utc(Number(t), seconds < 60) } });
+    c.chart.applyOptions({ timeScale: { secondsVisible: seconds < 60, tickMarkFormatter: (t: unknown, type: number) => axisTime(Number(t), type, seconds) }, localization: { timeFormatter: (t: unknown) => candleTime(Number(t), seconds) } });
     c.candles.setData(
       slots.map((s) =>
         'empty' in s
@@ -390,7 +407,7 @@ export function MarketTerminal({
             {lifecycle.phase === 'migration-pending'
               ? 'Bonding curve complete · migrating'
               : graduation
-                ? `Bonding curve → graduated ${utc(Number(graduation.atSeconds), false)} → Meteora DAMM v2`
+                ? `Bonding curve → graduated ${chartTime(Number(graduation.atSeconds), false)} → Meteora DAMM v2`
                 : 'Bonding-curve history · DAMM v2 market loads once the graduation verifies'}
           </span>
         )}
@@ -411,7 +428,7 @@ export function MarketTerminal({
         ref={container}
         className="zk-chart-box"
         role="img"
-        aria-label={`Candlestick chart of ${display === 'price' ? 'price in wrapped ZEC per token' : 'FDV in wrapped ZEC'}, ${interval} candles, ${candles.length} candles from real swaps${graduation ? `, graduated to Meteora DAMM v2 at ${utc(Number(graduation.atSeconds), true)}` : ''}`}
+        aria-label={`Candlestick chart of ${display === 'price' ? 'price in wrapped ZEC per token' : 'FDV in wrapped ZEC'}, ${interval} candles, ${candles.length} candles from real swaps${graduation ? `, graduated to Meteora DAMM v2 at ${chartTime(Number(graduation.atSeconds), true)}` : ''}`}
         data-testid="price-chart"
         data-interval={interval}
         data-display={display}
@@ -432,7 +449,7 @@ export function MarketTerminal({
           data-testid="chart-graduation-line"
           data-x={Math.round(gradLine.x)}
           style={{ left: gradLine.x + 1, height: gradLine.paneHeight }}
-          title={`Graduated to Meteora DAMM v2 at ${utc(Number(graduation.atSeconds), true)}`}
+          title={`Graduated to Meteora DAMM v2 at ${chartTime(Number(graduation.atSeconds), true)}`}
         >
           <span className="zk-grad-label" data-flip={gradLine.x > gradLine.paneWidth - 170 ? 'true' : 'false'}>
             Graduated → DAMM v2
@@ -446,7 +463,7 @@ export function MarketTerminal({
           data-testid="chart-graduation-jump"
           data-where={gradLine.where}
           style={gradLine.where === 'left' ? { left: 9 } : { left: gradLine.paneWidth - 7, transform: 'translateX(-100%)' }}
-          title={`Scroll the chart to the graduation at ${utc(Number(graduation.atSeconds), true)}`}
+          title={`Scroll the chart to the graduation at ${chartTime(Number(graduation.atSeconds), true)}`}
           onClick={showGraduation}
         >
           {gradLine.where === 'left' ? '← Show graduation' : 'Show graduation →'}
@@ -474,9 +491,9 @@ export function MarketTerminal({
             {lifecycle !== null && (lifecycle.phase === 'migration-pending' || lifecycle.phase === 'graduated') && (
               <p data-testid="chart-lifecycle" data-phase={lifecycle.phase} data-continued={graduation ? 'true' : 'false'}>
                 {lifecycle.phase === 'migration-pending'
-                  ? `Bonding-curve trading ended${lifecycle.dbc.finishCurveTimestamp !== null ? ` at ${utc(Number(lifecycle.dbc.finishCurveTimestamp), true)}` : ''}. The chart continues with the Meteora DAMM v2 market once the migration lands and verifies.`
+                  ? `Bonding-curve trading ended${lifecycle.dbc.finishCurveTimestamp !== null ? ` at ${chartTime(Number(lifecycle.dbc.finishCurveTimestamp), true)}` : ''}. The chart continues with the Meteora DAMM v2 market once the migration lands and verifies.`
                   : graduation
-                    ? `One timeline: the bonding curve (Meteora DBC) until the graduation marker at ${utc(Number(graduation.atSeconds), true)}, then the token’s Meteora DAMM v2 pool. ${transitionText(state.lastDbcSqrtPrice ?? null, graduation.dammInitialSqrtPrice)}`
+                    ? `One timeline: the bonding curve (Meteora DBC) until the graduation marker at ${chartTime(Number(graduation.atSeconds), true)}, then the token’s Meteora DAMM v2 pool. ${transitionText(state.lastDbcSqrtPrice ?? null, graduation.dammInitialSqrtPrice)}`
                     : 'The token migrated to Meteora DAMM v2. The post-graduation market appears here once the graduation verifies; until then this is the bonding-curve history.'}
               </p>
             )}
@@ -485,7 +502,7 @@ export function MarketTerminal({
                 ? graduation
                   ? `The loaded history reaches back to launch: ${dbcTradeCount} bonding-curve trades (checked against the curve’s reserve on chain) and ${dammTradeCount} DAMM v2 trades since the verified migration.`
                   : `The loaded history reaches back to launch (${state.trades.length} trades), checked against the pool’s reserve on chain.`
-                : (state.historyNote ?? (state.historyLoaded ? `Candles start after ${state.historyStartsAfter !== null ? utc(Number(state.historyStartsAfter), true) : 'the oldest loaded trade'}; older trades are not loaded.` : 'Loading the trade history…'))}
+                : (state.historyNote ?? (state.historyLoaded ? `Candles start after ${state.historyStartsAfter !== null ? chartTime(Number(state.historyStartsAfter), true) : 'the oldest loaded trade'}; older trades are not loaded.` : 'Loading the trade history…'))}
             </p>
             <p data-testid="chart-history-limit">
               Recent trades load first. “Load earlier trades” reads older history on request and extends the chart back. One page visit keeps at most {MAX_FEED_TRADES.toLocaleString('en-US')} trades per market{graduation ? ' (bonding curve and DAMM v2 each)' : ''} (a memory limit); older trades beyond that are not loaded on this visit. Every trade stays on Solana.
@@ -500,7 +517,7 @@ export function MarketTerminal({
             <p data-testid="market-last-candle">
               Current {interval} candle: {current.partial ? '≥ ' : ''}
               {current.trades} {current.trades === 1 ? 'trade' : 'trades'}, {compactDecimal(formatTokenAmount(current.volumeZecAtoms, WRAPPED_ZEC_DECIMALS), 4)} ZEC since{' '}
-              {utc(Number(current.start), seconds < 60)}
+              {candleTime(Number(current.start), seconds)}
               {current.partial ? ' (earlier trades not loaded)' : ''}.
             </p>
           </dd>

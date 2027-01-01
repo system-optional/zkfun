@@ -20,7 +20,7 @@ import { ExactMarketValues, MarketTerminal } from './MarketTerminal';
 import { AUDIT_ACTIVITY_REFRESH, FEE_ACTIVITY_REFRESH, TOKEN_MARKET_REFRESH_MS, useActivityTick } from './refresh';
 import { RpcSettingsButton, useSessionRpc } from './SessionRpc';
 import { useDiscoveryServices } from './services';
-import { LaunchEvidence, LaunchTermsPanel, PermanentRecord, TokenHero, useLaunchMetadata } from './TokenDetails';
+import { AboutCard, LaunchEvidence, LaunchTermsPanel, PermanentRecord, TokenHero, useLaunchMetadata } from './TokenDetails';
 import { readTokenRouteState, type TokenRouteState } from './token-state';
 import { TradePanel } from './TradePanel';
 import { useMarketFeed } from './useMarketFeed';
@@ -194,6 +194,7 @@ export function TokenRoute({ mint, environment, wallet }: { mint: Address; envir
     const md = launchMetadata.value;
     return md && md.links.length > 0 ? { source: 'launch' as const, links: md.links } : null;
   }, [creatorInfo, launchMetadata.value]);
+  const creatorMessage = creatorInfo ? (creatorInfo.message === null ? null : displayMultilineText(creatorInfo.message)) : (launchMetadata.value?.message ?? null);
   const zecUsd = useZecUsdReference(environment, userRpc, liveState?.contextSlot ?? null);
 
   const lastGateSlot = useRef<bigint | null>(null);
@@ -428,6 +429,7 @@ export function TokenRoute({ mint, environment, wallet }: { mint: Address; envir
             onOwnTrade={(signature) => void feedRef.current?.noteOwnTransaction?.(signature, { finalized: true })}
           />
           )}
+          {official && <AboutCard description={launchMetadata.value?.description ?? null} message={creatorMessage} />}
           {official && <PostGraduationTrading status={graduation.value} environment={environment} market={dammMarket} />}
           {official && <GraduationStatusCard gate={official} graduation={graduation} environment={environment} wallet={wallet} userRpc={userRpc} />}
           {official && <CurveCard gate={official} live={live} />}

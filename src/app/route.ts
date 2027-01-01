@@ -88,6 +88,13 @@ export function replaceRouteQuery(params: URLSearchParams): void {
   history.replaceState(history.state, '', `${location.pathname}${location.search}${base}${text ? `?${text}` : ''}`);
 }
 
+export function tidyAddress(pathname: string, search: string, hash: string): string | null {
+  if (fromPath(pathname).name === 'home') return null;
+  const root = appRootPath(pathname);
+  if (hash.startsWith('#/')) return `${root}${search}${hash}`;
+  return hash === '' || hash === '#' ? `${root}${search}#/${pathname.slice(root.length).replace(/\/$/, '')}` : null;
+}
+
 export function appRootPath(pathname: string): string {
   const token = pathname.match(TOKEN_SUFFIX);
   if (token) return token[1]!;

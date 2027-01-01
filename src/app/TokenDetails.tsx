@@ -259,6 +259,22 @@ export function useLaunchMetadata(gate: OfficialTradeGate | null, services: Disc
   return useAsync(gate ? gate.record.record.metadata.metadataId : null, () => loadLaunchMetadata(services.fetchData, gate!.record.record.metadata));
 }
 
+export function AboutCard({ description, message }: { description: string | null; message: string | null }) {
+  if (!description && !message) return null;
+  return (
+    <section className="zk-about-card" data-testid="token-about" aria-labelledby="token-about-heading">
+      <h2 id="token-about-heading">About</h2>
+      {description && <p data-testid="token-about-description">{description}</p>}
+      {message && (
+        <>
+          <h3 className="zk-metric-label">Creator message</h3>
+          <p data-testid="token-about-message">{message}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 export function LaunchTermsPanel({ gate, metadata }: { gate: OfficialTradeGate; metadata: ReturnType<typeof useLaunchMetadata> }) {
   const md = metadata.value;
   return (
