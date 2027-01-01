@@ -1,0 +1,19 @@
+{
+  "renderedAt": "2026-12-12T21:55:00.985Z",
+  "renderer": "ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-linux64/chrome-headless-shell",
+  "serifFont": "NotoSerif-Regular.ttf: \"Noto Serif\" \"Regular\"",
+  "icons": {
+    "mipmap-xxxhdpi/ic_launcher.png": {
+      "px": 192,
+      "markPx": 192,
+      "svgSha256": "5267397dd9ce5abf1d46eee86dee75196d139fc31a7b0cdff456fcd4742626a4",
+      "pngSha256": "e5fc19cc9987990f95aa28ec3ba24fe1db6c0678115d62f2080ae4f213cefd18"
+    },
+    "mipmap-xxxhdpi/ic_launcher_foreground.png": {
+      "px": 432,
+      "markPx": 240,
+      "svgSha256": "9de1052e48235949df348a16be64471beb899280012c3fe89c68be4816fe27de",
+      "pngSha256": "89a93c5cbd09356abdca7616d9f4d1dbff4eccbb360d41e30c0c949a9b4364ca"
+    }
+  }
+}

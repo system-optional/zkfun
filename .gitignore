@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.tmp-apk/
+apk-out/
+verify-out/
+apk-static-check-out/
+*.apk
+*.keystore
+*.jks
+*.p12
+.env*
+*.pem

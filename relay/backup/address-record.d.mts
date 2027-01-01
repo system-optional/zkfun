@@ -1,0 +1,13 @@
+export declare const RECORD_PROGRAM: string;
+export declare const RECORD_SEED: string;
+export declare const HEADER_LEN: number;
+export declare const DATA_LEN: number;
+export declare const ACCOUNT_LEN: number;
+export declare const TEXT_PREFIX: string;
+export declare const URL_PATTERN: RegExp;
+export declare function encodeText(url: string): string;
+export declare function parseText(text: string): string | null;
+export declare function encodeRecordData(url: string): Uint8Array;
+export declare function base58(bytes: Uint8Array): string;
+export declare function addressFromAccount(info: unknown, walletPubkey: string): string | null;
+export declare function readRelayAddress(rpcUrl: string, walletPubkey: string, recordPubkey: string, fetchImpl?: typeof fetch): Promise<string | null>;

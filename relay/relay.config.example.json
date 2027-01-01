@@ -1,0 +1,14 @@
+{
+  "host": "127.0.0.1",
+  "port": 8899,
+  "allowedOrigins": ["*"],
+  "allowedConfigs": null,
+  "trustProxy": false,
+  "providers": [
+    { "label": "free-discovery", "url": "https://api.mainnet-beta.solana.com", "jobs": ["discovery", "history", "verify"], "methods": ["getProgramAccounts", "getTransaction", "getSignaturesForAddress", "getBlockTime", "getBlocks", "getBlock", "isBlockhashValid"], "rateLimitCooldownMs": 60000 },
+    { "label": "capable-primary", "urlEnv": "ZKFUN_RELAY_PRIMARY_URL", "jobs": ["reads", "discovery", "history", "wallet", "simulation", "send"] },
+    { "label": "capable-backup", "urlEnv": "ZKFUN_RELAY_BACKUP_URL", "jobs": ["reads", "history", "wallet", "simulation", "send"] },
+    { "label": "publicnode", "url": "https://solana-rpc.publicnode.com", "jobs": ["reads", "simulation", "send"], "maxAccountsPerCall": 10 }
+  ],
+  "limits": { "bucketSize": 400, "refillPerSecond": 100, "maxInFlight": 256 }
+}

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "deny": {
+    "hostPatterns": [
+      "fonts\\.googleapis\\.com",
+      "fonts\\.gstatic\\.com",
+      "googletagmanager\\.com",
+      "google-analytics\\.com",
+      "analytics\\.google\\.com",
+      "doubleclick\\.net",
+      "googlesyndication\\.com",
+      "(^|\\.)segment\\.(io|com)$",
+      "mixpanel\\.com",
+      "(^|\\.)sentry\\.io$",
+      "sentry-cdn\\.com",
+      "hotjar\\.(com|io)",
+      "cdn\\.jsdelivr\\.net",
+      "(^|\\.)unpkg\\.com$",
+      "cdnjs\\.cloudflare\\.com",
+      "plausible\\.io",
+      "amplitude\\.com",
+      "posthog\\.com",
+      "facebook\\.(com|net)",
+      "connect\\.facebook\\.net"
+    ]
+  },
+  "categories": {
+    "relay": {
+      "fetched": true,
+      "hosts": [
+        "zkfun-backup-relay.zkfun.workers.dev"
+      ],
+      "hostSuffixes": [
+        ".trycloudflare.com"
+      ]
+    },
+    "rpc": {
+      "fetched": true,
+      "hosts": [
+        "solana-rpc.publicnode.com",
+        "solana.api.pocket.network"
+      ]
+    },
+    "arweave": {
+      "fetched": true,
+      "hosts": [
+        "arweave.net",
+        "turbo-gateway.com",
+        "ardrive.net",
+        "upload.ardrive.io",
+        "payment.ardrive.io"
+      ]
+    },
+    "userConfiguredLocal": {
+      "fetched": true,
+      "origins": [
+        "http://localhost",
+        "http://127.0.0.1",
+        "ws://localhost",
+        "ws://127.0.0.1",
+        "http://localhost:*",
+        "http://127.0.0.1:*",
+        "ws://localhost:*",
+        "ws://127.0.0.1:*"
+      ]
+    },
+    "walletProtocol": {
+      "fetched": true,
+      "origins": [
+        "ws://localhost:$"
+      ]
+    },
+    "linkOnly": {
+      "fetched": false,
+      "hosts": [
+        "solscan.io",
+        "app.meteora.ag",
+        "x.com",
+        "t.me",
+        "github.com",
+        "www.tradingview.com",
+        "solanamobile.com"
+      ],
+      "bareHosts": [
+        "www.x.com",
+        "twitter.com",
+        "www.twitter.com",
+        "telegram.me",
+        "discord.gg",
+        "discord.com",
+        "www.discord.com",
+        "www.github.com"
+      ]
+    },
+    "inert": {
+      "fetched": false,
+      "urlPrefixes": [
+        "http://www.w3.org/",
+        "http://offline.invalid",
+        "https://react.dev/errors/",
+        "https://zkfun.sns",
+        "https://github.com/uuidjs/uuid",
+        "http://api.devnet.solana.com",
+        "http://api.testnet.solana.com",
+        "http://api.mainnet-beta.solana.com",
+        "https://api.devnet.solana.com",
+        "https://api.testnet.solana.com",
+        "https://api.mainnet-beta.solana.com",
+        "ws://localhost:8080",
+        "http://scripts.sil.org/OFL"
+      ],
+      "bareHosts": [
+        "solana.com",
+        "api.mainnet-beta.solana.com",
+        "fun.zkfun.app"
+      ]
+    }
+  },
+  "secretPatterns": {
+    "patterns": [
+      "api-key=[A-Za-z0-9-]{8,}",
+      "helius-rpc\\.com/\\?[^\"'`\\s]*api-key",
+      "alchemy\\.com/v2/[A-Za-z0-9_-]{16,}",
+      "solanatracker\\.io[^\"'`\\s]*[?&](api[-_]?key|token)=",
+      "(api[_-]?key|apikey|client[_-]?secret|access[_-]?token)[\"'`]?\\s*[:=]\\s*[\"'`][A-Za-z0-9_\\-]{20,}[\"'`]",
+      "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+    ]
+  },
+  "apk": {
+    "inertUrlPrefixes": [
+      "http://schemas.android.com/",
+      "http://www.apache.org/licenses/",
+      "https://youtrack.jetbrains.com/"
+    ],
+    "expectedUsesPermissionsStandalone": [
+      "android.permission.INTERNET"
+    ],
+    "standaloneUpdateHosts": [
+      "api.mainnet-beta.solana.com",
+      "solana-rpc.publicnode.com",
+      "solana.rpc.sentio.xyz",
+      "solana.api.pocket.network",
+      "public.rpc.solanavibestation.com",
+      "perma.online",
+      "turbo-gateway.com",
+      "ariospeedwagon.com",
+      "vilenarios.com"
+    ]
+  }
+}

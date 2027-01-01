@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zkfun_background">#FF0B0E0D</color>
+
+    <style name="ZkfunApp" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zkfun_background</item>
+        <item name="android:statusBarColor">@color/zkfun_background</item>
+        <item name="android:navigationBarColor">@color/zkfun_background</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

@@ -1,0 +1,14 @@
+export type CspHashes = { scriptHashes?: readonly string[]; styleHashes?: readonly string[] };
+export function sha256Source(text: string): string;
+export function appCspDirectives(hashes?: CspHashes): Record<string, string[]>;
+export function serializeCsp(directives: Record<string, readonly string[]>): string;
+export function metaCsp(hashes?: CspHashes): string;
+export const PERMISSIONS_POLICY: string;
+export const HSTS: string;
+export function httpSecurityHeaders(hashes?: CspHashes, options?: { https?: boolean }): Record<string, string>;
+export function chartLogoStyleText(bundleCode: string): string | null;
+export function mwaModalStyleTexts(bundleCode: string): string[];
+export function mwaStyleAttributeValues(bundleCode: string): string[];
+export function inlineHashes(html: string): { scriptHashes: string[]; styleHashes: string[] };
+export function builtMetaCsp(html: string): string | null;
+export function httpHeadersForBuild(html: string, options?: { https?: boolean }): Record<string, string>;

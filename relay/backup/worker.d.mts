@@ -1,0 +1,27 @@
+export declare const MAX_BODY_BYTES: number;
+export declare const PRIMARY_TIMEOUT_MS: number;
+export declare const ADDRESS_CACHE_MS: number;
+export declare const DOWN_BACKOFF_MS: number;
+export declare const MAINNET_BETA: string;
+export declare const PUBLICNODE: string;
+export declare const POCKET: string;
+export declare const FALLBACK_MAX_ACCOUNTS: number;
+export declare const ALLOWED_METHODS: Set<string>;
+export declare const DEFAULT_ALLOWED_ORIGINS: readonly string[];
+export declare const RATE_BUCKET: number;
+export declare const RATE_REFILL_PER_SECOND: number;
+export declare const RATE_MAX_CLIENTS: number;
+export declare const RATE_CLIENT_IDLE_MS: number;
+export declare function fallbackProviders(method: string, params: unknown): string[] | null;
+export declare function createHandler(options: {
+  walletPubkey: string;
+  recordPubkey: string;
+  readAddress?: (...args: any[]) => Promise<string | null>;
+  fetchImpl?: typeof fetch;
+  now?: () => number;
+  chainRpc?: string;
+  allowedOrigins?: readonly string[];
+  allowedConfigs?: readonly string[] | null;
+}): (request: Request) => Promise<Response>;
+declare const worker: { fetch(request: Request, env: Record<string, string>, ctx?: unknown): Promise<Response> };
+export default worker;

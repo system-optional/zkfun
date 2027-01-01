@@ -1,0 +1,126 @@
+{
+  "jdk": {
+    "name": "Eclipse Temurin JDK 17.0.20.1+1 (linux x64, hotspot)",
+    "published": "2026-08-19",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz",
+    "file": "OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz",
+    "size": 193252603,
+    "sha256": "3808d1d15e3ec6bd5b84057fb5d84c33d8a1536a258146bcea2e603fc726e08e",
+    "checksumSource": "Adoptium API (api.adoptium.net/v3/assets/feature_releases/17/ga) and the .sha256.txt published next to the tarball; both match",
+    "dir": "jdk-17.0.20.1+1"
+  },
+  "iconRenderer": {
+    "name": "chrome-headless-shell from the existing Playwright cache (~/.cache/ms-playwright/chromium_headless_shell-*)"
+  },
+  "staticVerificationTools": {
+    "apksignerVersion": "31.0.2 (AOSP, Debian/Ubuntu build)",
+    "aapt2Version": "2.19 (AOSP 14 beta1, Debian/Ubuntu build)",
+    "knownOutputDifference": "aapt2 2.19 prints the minimum SDK line as sdkVersion:'29' where the Google build-tools print minSdkVersion:'29' (same value); the build and verification scripts accept both labels.",
+    "packages": [
+      {
+        "file": "aapt_14~beta1-2build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-frameworks-base/aapt_14%7ebeta1-2build3_amd64.deb",
+        "size": 34360,
+        "sha512": "31b1b20a5a80593a48f7af209de0683f5928b11fffa30385f64e99690558db88d90d403fc91eaa148e7bec53d178398119483940c1937358217062f00edcf49b"
+      },
+      {
+        "file": "android-libaapt_14~beta1-2build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-frameworks-base/android-libaapt_14%7ebeta1-2build3_amd64.deb",
+        "size": 919632,
+        "sha512": "0b71cc0fcd58328f2f52b34c5527c0bfa68d6843128fed8a1f7e946d0a15acd43c94b43e0ce178f2f2c77ed4d7bf618b5f412c58c15b38fd27ec7686c79e19b8"
+      },
+      {
+        "file": "android-libandroidfw_14~beta1-2build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-frameworks-base/android-libandroidfw_14%7ebeta1-2build3_amd64.deb",
+        "size": 182112,
+        "sha512": "6705aae963faccc5870db9a8dd80219710b0ad95594c344631b4d6004b44bf89e0d4e79c6ab597f3ca4e8ac6bf46d56c354503706188e7b76a4303e5c2454195"
+      },
+      {
+        "file": "android-libbacktrace_34.0.4-1build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libbacktrace_34.0.4-1build3_amd64.deb",
+        "size": 227210,
+        "sha512": "26b16de9c52dd7b34c13b3f6869bddef8e9e94fd6b17daa02a6dfd1ebaee75b260da29c20b85bb623c9b5c10e7b05a7adea55f5906d8aa21a5d54450242831d5"
+      },
+      {
+        "file": "android-libbase_34.0.4-1build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libbase_34.0.4-1build3_amd64.deb",
+        "size": 98980,
+        "sha512": "8d750bdd1722408e728dd74173d69ec50b1816662f73925f26d2ceb2353ed53d53d975a456957e66411a1d6f8933c9c83f0e35ac0cf5117cc82766dde45d6791"
+      },
+      {
+        "file": "android-libcutils_34.0.4-1build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libcutils_34.0.4-1build3_amd64.deb",
+        "size": 35722,
+        "sha512": "fc509f1586e0e696bc92f336569e6bdecd2d23c59ab98d2f2376c2d50359584d9c2b4b862ea3d5bd5f0bec3e87c787a6ede19898f51545a1c553f60885ad98c6"
+      },
+      {
+        "file": "android-liblog_34.0.4-1build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-liblog_34.0.4-1build3_amd64.deb",
+        "size": 35790,
+        "sha512": "049b4a71a886f18c76b0348ada8439eee62bc129466d04959a02f3e49a44df851bcbb163379e6751f3d9c6f9880908e573f54e6441fdb35a07da58f5bc097716"
+      },
+      {
+        "file": "android-libutils_34.0.4-1build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libutils_34.0.4-1build3_amd64.deb",
+        "size": 51814,
+        "sha512": "e13c1000e1e47bcd9a0731253bd1f13413a64e435832a409773f55adf8a5fcec21d6abf3f1c3f997affd232b3dd102d86a19faa522f18394b1eae6649d22b35e"
+      },
+      {
+        "file": "android-libziparchive_34.0.4-1build3_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools/android-libziparchive_34.0.4-1build3_amd64.deb",
+        "size": 40702,
+        "sha512": "4f3dd091f19cbcabfe2035c1b7f3e45b062ac6be7d116263b0a94fcbee5d0ac275616806fe5ff8db2cc59b767d233ed4af790d4d2a7957fad70911045065b8ca"
+      },
+      {
+        "file": "apksigner_31.0.2-1ubuntu1_all.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools-apksig/apksigner_31.0.2-1ubuntu1_all.deb",
+        "size": 443686,
+        "sha512": "36c6be78ee7ed72eefa02963e21411d69c48544e3baa3b39e63f83df92ce1289770a4dc29191c6ff7de2d824b4e93fdf4c3bfd42da8606d853ac18115c8032de"
+      },
+      {
+        "file": "libapksig-java_31.0.2-1ubuntu1_all.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-tools-apksig/libapksig-java_31.0.2-1ubuntu1_all.deb",
+        "size": 406398,
+        "sha512": "aa63fcd49e0c26db415b8a7e3da6af111516de9780b2cb9fb6a717df1d6e4400b13da944a1d68099c160593c374296036cd4b7a8687d5f1944cd3230efe159b8"
+      }
+    ]
+  },
+  "ossBuildTools": {
+    "roles": {
+      "libandroid-23-java": "android.jar (API 23, built from AOSP source): compile classpath for javac and the framework resource table for aapt2 link",
+      "dalvik-exchange": "AOSP dx 10.0.0: Java bytecode -> classes.dex",
+      "zipalign": "AOSP zipalign 10.0.0 (+ libzopfli1, its library)",
+      "libzopfli1": "compression library zipalign links"
+    },
+    "packages": [
+      {
+        "file": "libandroid-23-java_6.0.1+r72-6ubuntu1_all.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-framework-23/libandroid-23-java_6.0.1+r72-6ubuntu1_all.deb",
+        "size": 13601226,
+        "sha512": "6a5b5cf5c9727ee7abfeb12e0ed00862ba1375cc0ff9a7d0f8c4fbf733c256f8b9dee4cedd6f300653ea2ce9ab1edb03cea5c556d1d5fa386cd3c163e289d781",
+        "version": "6.0.1+r72-6ubuntu1"
+      },
+      {
+        "file": "dalvik-exchange_10.0.0+r36-4_all.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-dalvik/dalvik-exchange_10.0.0+r36-4_all.deb",
+        "size": 966602,
+        "sha512": "ee52446f375ae583b50b0aeaf4e17fb85af542a40484384099301a5fa83ec506ce3755d0ce5209f0629b001bf0f77d2bd176520d8efca1075e9bfe3edbf61e25",
+        "version": "10.0.0+r36-4"
+      },
+      {
+        "file": "zipalign_10.0.0+r36-1ubuntu2_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/a/android-platform-build/zipalign_10.0.0+r36-1ubuntu2_amd64.deb",
+        "size": 20036,
+        "sha512": "cdceeebea3f0d01a65b8b70d2def9680789db93584ee73993069d62f37dfcd28de3d0571d92c0d2d5accdaa82b724a6c2e1c055e88a8586d48ce731660dd40a0",
+        "version": "1:10.0.0+r36-1ubuntu2"
+      },
+      {
+        "file": "libzopfli1_1.0.3-2_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/universe/z/zopfli/libzopfli1_1.0.3-2_amd64.deb",
+        "size": 109624,
+        "sha512": "0a4bfcce34256a659e46246cde84f0794f3a766b6433f0706539528363ec73859b77f8482f519bc90d54b4e9072004787af60913d39ce0f7e52fcc3cedce4bc3",
+        "version": "1.0.3-2"
+      }
+    ]
+  }
+}

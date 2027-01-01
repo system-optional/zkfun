@@ -1,0 +1,13 @@
+name = "zkfun-backup-relay"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["fetch_redirect_error"]
+
+[observability]
+enabled = false
+
+[vars]
+RELAY_WALLET = "REPLACE_WITH_RELAY_WALLET_PUBKEY"
+RELAY_RECORD = "REPLACE_WITH_RECORD_ACCOUNT_ADDRESS"
+ALLOWED_ORIGINS = "https://zkfun.sns"
+ALLOWED_CONFIGS = "REPLACE_WITH_COMMA_SEPARATED_CONFIG_ADDRESSES"
