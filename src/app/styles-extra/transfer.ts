@@ -45,6 +45,15 @@ export const CSS_TRANSFER = `
   .zk-earn-table .zk-row-actions{justify-content:flex-start}
   .zk-earn-table .zk-n{text-align:right}
   .zk-earn-table .zk-n::before{text-align:right}
+  .zk-positions-table,.zk-positions-table thead,.zk-positions-table tbody{display:block}
+  .zk-positions-table thead tr{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+  .zk-positions-table thead th,.zk-positions-table thead th:first-child{display:block;position:static;width:auto;min-width:0;max-width:none;padding:0;border:0;box-shadow:none;background:transparent;text-align:left}
+  .zk-positions-table thead th button{min-height:32px}
+  .zk-positions-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .zk-positions-table tbody td,.zk-positions-table tbody td:first-child{display:block;position:static;width:auto;min-width:0;max-width:none;padding:0;border:0;box-shadow:none;background:transparent;text-align:left;overflow:visible}
+  .zk-positions-table tbody td:first-child{grid-column:1/-1}
+  .zk-positions-table tbody tr:hover td:first-child{background:transparent}
+  .zk-positions-table td[data-label]::before{content:attr(data-label);display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 }
 @media (max-width:640px){.zk-transfer .zk-kv{grid-template-columns:minmax(0,1fr);gap:2px 0}.zk-transfer .zk-kv dd{margin-bottom:8px}}
 `;

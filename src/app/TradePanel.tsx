@@ -462,16 +462,7 @@ export function TradePanel({
       {official && tradable && (
         <>
           {walletState.status !== 'connected' ? (
-            <p>
-              Connect a Solana wallet to trade:{' '}
-              {walletState.wallets.length === 0
-                ? 'no Wallet Standard wallet found.'
-                : walletState.wallets.map((w) => (
-                    <button key={w.name} data-testid={`trade-connect-${w.name}`} onClick={() => void wallet.connect(w.name)}>
-                      {w.name}
-                    </button>
-                  ))}
-            </p>
+            <p>Connect your wallet at the top of the page to trade.</p>
           ) : (
             <details className="zk-small zk-trade-wallet" data-testid="trade-balances-section">
               <summary data-testid="trade-wallet-line">

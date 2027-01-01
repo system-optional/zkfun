@@ -535,7 +535,7 @@ function HoldingsTab({ positions, services, currency }: { positions: ReturnType<
       )}
       {positions.value && positions.value.rows.length > 0 && (
         <div className="zk-table-wrap">
-          <table className="zk-market-table" data-testid="positions-table">
+          <table className="zk-market-table zk-positions-table" data-testid="positions-table">
             <thead>
               <tr>
                 {POSITION_COLUMNS.map(([key, label, numeric]) => (
@@ -571,13 +571,13 @@ function HoldingsTab({ positions, services, currency }: { positions: ReturnType<
                         </span>
                       </div>
                     </td>
-                    <td className="zk-n" data-testid="position-balance" title={`${row.amount.toString()} raw`}>
+                    <td className="zk-n" data-label="Balance" data-testid="position-balance" title={`${row.amount.toString()} raw`}>
                       {compactNumber(Number(row.amount) / 10 ** BASE_TOKEN_DECIMALS)}
                       {row.frozen && <span className="zk-small zk-muted"> (frozen account)</span>}
                     </td>
-                    <td className="zk-n" title={price === null ? undefined : `${row.market!.zecPerToken} wrapped ZEC per token`}>{price === null ? '—' : <NumText text={shownValue(price)} />}</td>
-                    <td className="zk-n">{value === null ? '—' : <NumText text={shownValue(value)} />}</td>
-                    <td className="zk-n">
+                    <td className="zk-n" data-label="Price" title={price === null ? undefined : `${row.market!.zecPerToken} wrapped ZEC per token`}>{price === null ? '—' : <NumText text={shownValue(price)} />}</td>
+                    <td className="zk-n" data-label="Value ≈">{value === null ? '—' : <NumText text={shownValue(value)} />}</td>
+                    <td className="zk-n" data-label="Bonding">
                       {row.market === null ? '—' : row.market.trading === 'active' ? formatBps(row.market.progressBps) : tradingShort(row.market.trading)}
                     </td>
                   </tr>

@@ -231,16 +231,7 @@ export function DammTradePanel({
         <strong>Graduated.</strong> This token now trades in Meteora’s standard pool (DAMM v2) — same token, trading continues here. Trading fee {FEES.postGrad.total}.
       </p>
       {walletState.status !== 'connected' ? (
-        <p>
-          Connect a Solana wallet to trade:{' '}
-          {walletState.wallets.length === 0
-            ? 'no Wallet Standard wallet found.'
-            : walletState.wallets.map((w) => (
-                <button key={w.name} data-testid={`damm-connect-${w.name}`} onClick={() => void wallet.connect(w.name)}>
-                  {w.name}
-                </button>
-              ))}
-        </p>
+        <p>Connect your wallet at the top of the page to trade.</p>
       ) : (
         <p className="zk-small" style={{ overflowWrap: 'anywhere' }}>
           Wallet <code data-testid="damm-owner">{owner}</code> {signer ? '' : '(this wallet cannot sign transactions)'}

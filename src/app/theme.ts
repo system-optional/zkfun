@@ -595,16 +595,20 @@ button.zk-ca-copy{position:relative;z-index:1;font:600 10.5px/1.2 var(--font-tex
 .zk-pool-actions{flex-wrap:wrap}
 .zk-pool-actions>*{white-space:nowrap}
 .zk-pool-actions+.zk-pool-reason{margin-top:-4px}
-@media (max-width:1040px){.zk-token-layout{grid-template-columns:minmax(0,1fr)}.zk-token-side{order:-1}}
 @media (max-width:1040px){
-  .zk-token-layout[data-graduated]{row-gap:14px}
-  .zk-token-layout[data-graduated]>.zk-token-main,.zk-token-layout[data-graduated]>.zk-token-side{display:contents}
-  .zk-token-layout[data-graduated]>.zk-token-side>*{order:1}
-  .zk-token-layout[data-graduated]>.zk-token-main>*{order:3}
-  .zk-token-layout[data-graduated]>.zk-token-main>[data-testid=graduated-economics]{order:2;margin:0}
-  .zk-token-layout[data-graduated]>.zk-token-main>[data-testid=recent-trades]{order:4}
-  .zk-token-layout[data-graduated]>.zk-token-side>:not([data-testid=trade-panel]){order:5}
-  .zk-token-layout[data-graduated]>.zk-token-main>.zk-token-lower{order:6;margin-top:0}
+  .zk-token-layout{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .zk-token-layout>.zk-token-main,.zk-token-layout>.zk-token-side{display:contents}
+  .zk-token-layout>.zk-token-main>*{order:4}
+  .zk-token-layout>.zk-token-main>.zk-chart-section,.zk-token-layout>.zk-token-main>.zk-chart-box{order:1}
+  .zk-token-layout>.zk-token-main>[data-testid=graduated-economics]{order:3;margin:0}
+  .zk-token-layout>.zk-token-side>*{order:3}
+  .zk-token-layout>.zk-token-side>[data-testid=trade-panel]{order:2}
+  .zk-token-layout>.zk-token-main>.zk-token-lower{order:5;margin-top:0}
+}
+@media (max-width:720px){
+  .zk-chart-section{display:flex;flex-direction:column}
+  .zk-chart-section>.zk-market-stats{order:1}
+  .zk-chart-section>.zk-chart-frame~*{order:2}
 }
 @media (max-width:720px){.zk-token-hero{grid-template-columns:auto minmax(0,1fr)}.zk-token-hero-price{grid-column:1/-1;min-width:0;text-align:left}.zk-token-hero-price .zk-row{justify-content:flex-start}}
 .zk-raw{color:var(--dim);font-size:12px;font-family:var(--font-num)}

@@ -338,7 +338,6 @@ function MigrationAction({
   onActive: (active: boolean) => void;
 }) {
   const owner = useOwner(wallet);
-  const walletState = useSyncExternalStore(wallet.subscribe, wallet.getState);
   const [step, setStep] = useState<'idle' | 'preparing' | 'review' | 'signing'>('idle');
   const [preview, setPreview] = useState<MigrationPreview | null>(null);
   const [result, setResult] = useState<MigrationResult | null>(null);
@@ -407,16 +406,7 @@ function MigrationAction({
   return (
     <div data-testid="migration-action" data-available={available ? 'true' : 'false'} data-step={step}>
       {owner === null ? (
-        <p className="zk-small">
-          To complete it manually, connect a wallet:{' '}
-          {walletState.wallets.length === 0
-            ? 'no Wallet Standard wallet found.'
-            : walletState.wallets.map((w) => (
-                <button key={w.name} className="zk-btn-sm" data-testid={`migration-connect-${w.name}`} onClick={() => void wallet.connect(w.name)}>
-                  {w.name}
-                </button>
-              ))}
-        </p>
+        <p className="zk-small">To complete it manually, connect your wallet at the top of the page.</p>
       ) : (
         step !== 'review' &&
         step !== 'signing' && (
